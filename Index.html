@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Banti Kumar — Beautiful Portfolio</title>
+  <meta name="description" content="A beautiful, responsive single-file website template — hero, projects, gallery, testimonials and contact." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1220; --muted:#9aa4b2; --accent:#7c5cff; --glass: rgba(255,255,255,0.06);
+      --radius:14px; --glass-2: rgba(255,255,255,0.03);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;color:#e6eef8;background:linear-gradient(180deg,#071028 0%, #031124 100%)}
+    body{overflow-x:hidden}
+
+    header{position:sticky;top:12px;z-index:40;padding:10px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 20px}
+    .nav-wrap{backdrop-filter: blur(8px);background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:18px;padding:8px 12px;display:flex;align-items:center;gap:18px;box-shadow:0 6px 30px rgba(2,6,23,0.6)}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#00d4ff);display:grid;place-items:center;font-weight:800;color:white}
+    .brand .name{font-weight:700}
+    nav{display:flex;gap:10px;align-items:center}
+    nav a{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:10px;font-weight:600}
+    nav a:hover{color:white;background:var(--glass)}
+
+    .container{max-width:1100px;margin:34px auto;padding:0 20px}
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center}
+    .hero-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:28px;border-radius:18px;box-shadow:0 10px 40px rgba(2,6,23,0.6)}
+    h1{font-size:38px;margin:0 0 10px;line-height:1.02}
+    p.lead{color:var(--muted);margin:0 0 18px}
+    .cta{display:flex;gap:12px}
+    .btn{padding:12px 18px;border-radius:12px;border:0;font-weight:700;cursor:pointer}
+    .btn-primary{background:linear-gradient(90deg,var(--accent),#00d4ff);color:#071028}
+    .btn-ghost{background:transparent;color:var(--muted);border:1px solid rgba(255,255,255,0.04)}
+
+    /* Feature cards */
+    .features{display:flex;gap:12px;margin-top:18px}
+    .feature{background:var(--glass);padding:12px;border-radius:12px;flex:1}
+    .feature h4{margin:0 0 6px}
+
+    /* Right column */
+    .profile{border-radius:14px;overflow:hidden;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px}
+    .avatar{width:84px;height:84px;border-radius:14px;background:linear-gradient(135deg,#ff7ab6,#7c5cff);display:grid;place-items:center;font-weight:800;color:white;font-size:20px}
+    .stats{display:flex;gap:12px;margin-top:12px}
+    .stat{flex:1;background:var(--glass-2);padding:12px;border-radius:10px;text-align:center}
+
+    /* Projects */
+    section{margin-top:26px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+    .card{background:linear-gradient(180deg,#071427, #031122);padding:16px;border-radius:12px;border:1px solid rgba(255,255,255,0.02);box-shadow:0 8px 30px rgba(2,6,23,0.6)}
+    .card h3{margin:0 0 6px}
+    .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+    .tag{padding:6px 8px;border-radius:8px;background:rgba(255,255,255,0.03);font-size:13px}
+
+    /* Gallery */
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+    .gallery img{width:100%;height:140px;object-fit:cover;border-radius:8px;display:block}
+
+    /* Testimonials */
+    .testi{display:flex;gap:12px;align-items:center}
+    .testi .photo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,#ffd36b,#ff7ab6);display:grid;place-items:center}
+
+    /* Contact */
+    form{display:grid;gap:10px}
+    input,textarea{background:transparent;border:1px solid rgba(255,255,255,0.04);padding:10px;border-radius:10px;color:#e6eef8}
+    textarea{min-height:120px}
+    .muted{color:var(--muted)}
+
+    footer{margin:40px 0 80px;text-align:center;color:var(--muted);font-size:14px}
+
+    /* small screens */
+    @media (max-width:920px){.hero{grid-template-columns:1fr} .profile{order:2}}
+    @media (max-width:540px){nav{display:none}}
+
+    /* subtle animations */
+    .fade-up{opacity:0;transform:translateY(14px);animation:fadeUp .7s ease forwards}
+    .delay-1{animation-delay:.12s}.delay-2{animation-delay:.22s}.delay-3{animation-delay:.32s}
+    @keyframes fadeUp{to{opacity:1;transform:none}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <div class="brand">
+        <div class="logo">BK</div>
+        <div>
+          <div class="name">Banti Kumar</div>
+          <div class="muted" style="font-size:13px">Web Developer • Student</div>
+        </div>
+      </div>
+
+      <nav aria-label="Main navigation">
+        <a href="#projects">Projects</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="#contact">Contact</a>
+        <a href="https://www.google.com" target="_blank" rel="noopener">Google</a>
+        <a href="https://www.facebook.com" target="_blank" rel="noopener">Facebook</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+    <section class="hero">
+      <div class="hero-card fade-up">
+        <h1>Beautiful websites made simple.</h1>
+        <p class="lead">Hi — I'm Banti. I design clean, responsive websites and small web apps. This is a single-file template you can edit and host anywhere.</p>
+
+        <div class="cta">
+          <button class="btn btn-primary" onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">See my work</button>
+          <button class="btn btn-ghost" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Contact me</button>
+        </div>
+
+        <div class="features">
+          <div class="feature">
+            <h4>Responsive</h4>
+            <div class="muted">Looks great on phones and desktops.</div>
+          </div>
+          <div class="feature">
+            <h4>Fast</h4>
+            <div class="muted">Lightweight, minimal dependencies.</div>
+          </div>
+          <div class="feature">
+            <h4>Accessible</h4>
+            <div class="muted">Keyboard friendly & semantic HTML.</div>
+          </div>
+        </div>
+
+        <div style="margin-top:14px" class="muted">Tip: edit this file and replace text/images with your own to personalize it.</div>
+      </div>
+
+      <aside class="profile fade-up delay-1">
+        <div style="display:flex;gap:12px;align-items:center">
+          <div class="avatar">BK</div>
+          <div>
+            <div style="font-weight:700">Banti Kumar</div>
+            <div class="muted" style="font-size:13px">Front-end • Student</div>
+          </div>
+        </div>
+
+        <div class="stats" style="margin-top:14px">
+          <div class="stat">
+            <div style="font-weight:700">25</div>
+            <div class="muted">Projects</div>
+          </div>
+          <div class="stat">
+            <div style="font-weight:700">+5k</div>
+            <div class="muted">Visitors</div>
+          </div>
+        </div>
+
+        <div style="margin-top:14px">
+          <a class="btn btn-primary" href="#projects">View Projects</a>
+        </div>
+      </aside>
+    </section>
+
+    <section id="projects">
+      <h2 class="fade-up">Projects</h2>
+      <div class="grid">
+        <div class="card fade-up delay-1">
+          <h3>Responsive Landing</h3>
+          <p class="muted">A modern landing page with hero, features, and contact form.</p>
+          <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Responsive</span></div>
+        </div>
+
+        <div class="card fade-up delay-2">
+          <h3>Mini Web App</h3>
+          <p class="muted">Simple to-do app built with vanilla JS — lightweight and fast.</p>
+          <div class="tags"><span class="tag">JavaScript</span><span class="tag">SPA</span></div>
+        </div>
+
+        <div class="card fade-up delay-3">
+          <h3>Portfolio</h3>
+          <p class="muted">A curated showcase of your best work with smooth animations.</p>
+          <div class="tags"><span class="tag">Design</span><span class="tag">Portfolio</span></div>
+        </div>
+
+        <!-- Additional projects as requested -->
+        <div class="card fade-up delay-1">
+          <h3>E‑Commerce Demo</h3>
+          <p class="muted">Small shop UI with product grid and cart interactions.</p>
+          <div class="tags"><span class="tag">HTML</span><span class="tag">JS</span><span class="tag">Shop</span></div>
+        </div>
+
+        <div class="card fade-up delay-2">
+          <h3>Chat UI</h3>
+          <p class="muted">Mock chat interface illustrating messages and typing indicator.</p>
+          <div class="tags"><span class="tag">UI</span><span class="tag">Design</span></div>
+        </div>
+
+        <div class="card fade-up delay-3">
+          <h3>Weather Widget</h3>
+          <p class="muted">Small widget to show local weather (placeholder data).</p>
+          <div class="tags"><span class="tag">Widget</span><span class="tag">API</span></div>
+        </div>
+
+        <div class="card fade-up delay-1">
+          <h3>Blog Template</h3>
+          <p class="muted">Minimal blog layout with article list and reading view.</p>
+          <div class="tags"><span class="tag">Blog</span><span class="tag">HTML</span></div>
+        </div>
+
+        <div class="card fade-up delay-2">
+          <h3>Gallery</h3>
+          <p class="muted">Responsive image gallery with lightbox (placeholder).</p>
+          <div class="tags"><span class="tag">Photos</span><span class="tag">CSS</span></div>
+        </div>
+
+        <div class="card fade-up delay-3">
+          <h3>Calculator</h3>
+          <p class="muted">Simple calculator made with vanilla JavaScript.</p>
+          <div class="tags"><span class="tag">JS</span><span class="tag">Utility</span></div>
+        </div>
+
+        <div class="card fade-up delay-1">
+          <h3>Game Mini</h3>
+          <p class="muted">Small browser game demo (keyboard controls).</p>
+          <div class="tags"><span class="tag">Game</span><span class="tag">Canvas</span></div>
+        </div>
+
+        <div class="card fade-up delay-2">
+          <h3>To‑Do Pro</h3>
+          <p class="muted">Advanced to-do app with localStorage persistence.</p>
+          <div class="tags"><span class="tag">Productivity</span><span class="tag">JS</span></div>
+        </div>
+
+        <div class="card fade-up delay-3">
+          <h3>Form Validator</h3>
+          <p class="muted">Accessible form validation with helpful messages.</p>
+          <div class="tags"><span class="tag">Forms</span><span class="tag">Accessibility</span></div>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="gallery">
+      <h2 class="fade-up">Gallery</h2>
+      <div class="gallery fade-up delay-1">
+        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=800&auto=format&fit=crop&crop=faces" alt="gallery image 1"/>
+        <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=800&auto=format&fit=crop&crop=faces" alt="gallery image 2"/>
+        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=800&auto=format&fit=crop&crop=faces" alt="gallery image 3"/>
+      </div>
+    </section>
+
+    <section id="testimonials">
+      <h2 class="fade-up">Testimonials</h2>
+      <div class="card testi fade-up delay-1">
+        <div class="photo">A</div>
+        <div>
+          <div style="font-weight:700">Anjali — Teacher</div>
+          <div class="muted">"Fast, polished and easy to work with. Delivered exactly what I wanted."</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2 class="fade-up">Contact</h2>
+      <div class="card fade-up delay-1">
+        <form onsubmit="handleContact(event)">
+          <label class="muted">Name</label>
+          <input id="cname" required placeholder="Your name" />
+
+          <label class="muted">Email</label>
+          <input id="cemail" type="email" required placeholder="you@example.com" />
+
+          <label class="muted">Message</label>
+          <textarea id="cmsg" placeholder="Say hello..."></textarea>
+
+          <label class="muted">Phone (click to call)</label>
+          <div style="display:flex;gap:8px;align-items:center">
+            <a class="btn btn-primary" href="tel:+918051780402">Call: +91 80517 80402</a>
+            <button type="button" class="btn btn-ghost" onclick="copyPhone()">Copy number</button>
+          </div>
+
+          <div style="margin-top:8px;display:flex;gap:8px">
+            <button class="btn btn-primary" type="submit">Send Message</button>
+            <button type="button" class="btn btn-ghost" onclick="copyEmail()">Copy email</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      <div>© <span id="year"></span> Banti Kumar • Built with care</div>
+    </footer>
+  </div>
+
+  <script>
+    // Animate intro
+    document.querySelectorAll('.fade-up').forEach((el,i)=>{ el.style.animationDelay = (i*0.08)+'s'; });
+
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Simple simulated contact handler
+    function handleContact(e){
+      e.preventDefault();
+      const name = document.getElementById('cname').value.trim();
+      const email = document.getElementById('cemail').value.trim();
+      alert(`Thanks ${name}! Message received — (simulated). We'll reply at ${email} soon.`);
+      e.target.reset();
+    }
+
+    function copyEmail(){
+      navigator.clipboard && navigator.clipboard.writeText('banti@example.com').then(()=>{
+        alert('Email copied: banti@example.com');
+      }).catch(()=>{alert('Could not copy. Email: banti@example.com')});
+    }
+
+    function copyPhone(){
+      const phone = '+918051780402';
+      navigator.clipboard && navigator.clipboard.writeText(phone).then(()=>{
+        alert('Phone copied: '+phone);
+      }).catch(()=>{alert('Could not copy. Phone: '+phone)});
+    }
+
+    // Smooth in-page link behavior
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', (e)=>{
+        e.preventDefault();
+        const id = a.getAttribute('href').slice(1);
+        const el = document.getElementById(id);
+        if(el) el.scrollIntoView({behavior:'smooth'});
+      });
+    });
+  </script>
+</body>
+</html>
